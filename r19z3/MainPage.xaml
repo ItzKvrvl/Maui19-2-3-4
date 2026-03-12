@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="r19z3.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+
+            <HorizontalStackLayout>
+                <Label Text="Rozmiar pizzy:" />
+                <RadioButton x:Name="mala" Content="Mała (25 cm) – 20 zł " GroupName="rozmiar" CheckedChanged="AktualnaCena"/>
+                <RadioButton x:Name="srednia" Content="Średnia (32 cm) – 28 zł " GroupName="rozmiar" CheckedChanged="AktualnaCena"/>
+                <RadioButton x:Name="duza" Content="Duża (45 cm) – 38 zł " GroupName="rozmiar" CheckedChanged="AktualnaCena"/>
+            </HorizontalStackLayout>
+            
+            <HorizontalStackLayout>
+                <Label Text="Rodzaj ciasta:" />
+                <RadioButton Content="cienkie" />
+                <RadioButton Content="grube " />
+                <RadioButton x:Name="ZSerem" Content="z serem w brzegu (+5zl)" CheckedChanged="AktualnaCena"/>
+            </HorizontalStackLayout>
+            
+            <HorizontalStackLayout>
+                <Label
+                    Text="Godzina dostawy "/>
+                <TimePicker x:Name="alarmPicker" 
+                   Time="07:30:00" 
+                   Format="HH:mm" />
+            </HorizontalStackLayout>
+            
+            <HorizontalStackLayout>
+                <Label x:Name="NumbOfOrders"
+                    Text="Ilosc: 1"/>
+                <Stepper x:Name="quantityStepper" 
+                    Minimum="1" 
+                    Maximum="10" 
+                    Increment="1" 
+                    Value="1"
+                    ValueChanged="AktualnaCena"/>
+            </HorizontalStackLayout>
+            
+            <Label x:Name="AktualneZamowienie"
+                Text="Aktualna cena Zamowienia: 0zl"/>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
