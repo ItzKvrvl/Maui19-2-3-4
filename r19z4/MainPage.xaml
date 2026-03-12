@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="r19z4.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+
+            <VerticalStackLayout>
+                <Label 
+                    Text="Dane uczestnika"
+                    SemanticProperties.HeadingLevel="Level1" />
+                <Entry Placeholder="Imie i nazwisko" x:Name="PersonalData"/>
+                <Entry Placeholder="Email" Keyboard="Email" x:Name="mail"/>
+                <Picker x:Name="companies" Title="Wybierz firme">
+                    <Picker.Items>
+                        <x:String>Sitaniec Technology</x:String>
+                        <x:String>Nvidia Polska</x:String>
+                        <x:String>T-Mobile</x:String>
+                        <x:String>Apple UK</x:String>
+                        <x:String>MSI</x:String>
+                        <x:String>Pejda Tech</x:String>
+                        <x:String>Inna</x:String>
+                    </Picker.Items>
+                </Picker>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout>
+                <Label
+                    Text="Szczegoly uczestnictwa"
+                    SemanticProperties.HeadingLevel="Level1" />
+                <DatePicker x:Name="DatePicker"
+                    Format="dd.MM.yyyy"
+                    MinimumDate="2026-05-10"
+                    MaximumDate="2026-05-12"/>
+                <HorizontalStackLayout>
+                    <Label Text="Pakiet do wyboru:  "/>
+                    <RadioButton x:Name="Basic" Content="Basic (wstęp + materiały) – 200 zł" GroupName="pakiet" CheckedChanged="AktualnyKoszt"/>
+                    <RadioButton x:Name="Mid" Content="Standard (+ lunch) – 350 zł" GroupName="pakiet" CheckedChanged="AktualnyKoszt"/>
+                    <RadioButton x:Name="Premium" Content="Premium (+ warsztat) – 500 zł" GroupName="pakiet" CheckedChanged="AktualnyKoszt"/>
+                </HorizontalStackLayout>
+                <Label Text="osoby towarzyszace "/>
+                <Stepper x:Name="Stepp"
+                    Minimum="0"
+                    Value="0"
+                    Maximum="3"
+                    ValueChanged="AktualnyKoszt"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout>
+                <Label
+                    Text="Podsumowanie"
+                    SemanticProperties.HeadingLevel="Level1" />
+                <Label x:Name="Koszt"
+                    Text="Koszt Rejestracji: 0zl"/>
+                <Label x:Name="Towarzysze"
+                    Text="Liczba osob towarzyszacych: 0 (0zl)"/>
+                <Button x:Name="Register"
+                    Text="Zarejestruj sie"
+                    Clicked="Register_Clicked"/>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

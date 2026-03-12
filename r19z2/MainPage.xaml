@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="r19z2.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+            
+            <Label
+                Text="Rezerwacja wizyty w klinice"
+                SemanticProperties.HeadingLevel="Level1"/>
+            <Picker x:Name="Specs" Title="Wybierz specjalizacje">
+                <Picker.Items>
+                    <x:String>Internista</x:String>
+                    <x:String>Kardiolog</x:String>
+                    <x:String>Dermatolog</x:String>
+                    <x:String>Okulista</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Label
+                Text="Wybierz date wizyty"/>
+            <DatePicker x:Name="DatePicker" 
+                Format="dd.MM.yyyy"/>
+
+            <Label
+                Text="Wybierz godzine wizyty"/>
+            <TimePicker x:Name="HourPicker" 
+                Time="07:30:00" 
+                Format="HH:mm" />
+            
+            <Button
+                x:Name="Btn"
+                Text="Zarezerwuj"
+                Clicked="OnClicked"
+                HorizontalOptions="Fill" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
